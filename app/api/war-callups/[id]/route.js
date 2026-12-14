@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { db, getSession, requireAdmin } from '../../../../../lib/server.js';
+import { db, getSession, requireAdmin } from '../../../../lib/server.js';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
