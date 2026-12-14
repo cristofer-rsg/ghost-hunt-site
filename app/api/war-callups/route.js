@@ -39,6 +39,12 @@ export async function GET() {
     if (responsesError) throw responsesError;
 
     const isAdmin = ['admin', 'operator'].includes(user.role);
+    let clanPlayerCount = 0;
+    if (isAdmin) {
+      const { count, error } = await supabase.from('players').select('name', { count: 'exact', head: true });
+      if (error) throw error;
+      clanPlayerCount = count || 0;
+    }
     const items = (callups || []).map((callup) => {
       const current = (responses || []).filter((item) => item.callup_id === callup.id);
       return {
@@ -48,6 +54,7 @@ export async function GET() {
           no: current.filter((item) => item.response === 'no').length,
           reserve: current.filter((item) => item.response === 'reserve').length,
           total: current.length,
+          notResponded: isAdmin ? Math.max(0, clanPlayerCount - current.length) : undefined,
         },
         myResponse: user.role === 'player'
           ? current.find((item) => item.player_name === user.player)?.response || null
