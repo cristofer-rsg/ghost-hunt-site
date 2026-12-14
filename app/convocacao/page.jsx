@@ -156,7 +156,7 @@ export default function ConvocacaoPage() {
                   <div><strong>{callup.counts.yes}</strong><span>Confirmados</span></div>
                   <div><strong>{callup.counts.no}</strong><span>Não participarão</span></div>
                   <div><strong>{callup.counts.reserve}</strong><span>Reservas</span></div>
-                  <div><strong>{Math.max(0, (user.role === 'player' ? 0 : 0))}</strong><span>&nbsp;</span></div>
+                  <div><strong>{callup.counts.notResponded ?? '—'}</strong><span>Não responderam</span></div>
                 </div>
 
                 {user.role === 'player' && (
